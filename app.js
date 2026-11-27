@@ -6,31 +6,22 @@ const I18N = {
     navMenu: "المنيو", navGallery: "المعرض", navVisit: "زورونا",
     orderWa: "اطلب واتساب",
     heroTitle: "كل تفصيلة صغيرة <em>بتفرق</em>",
-    heroQuote: "حلويات وقهوة مختصة، معمولة بهدوء وعناية — في قلب فاقوس.",
     heroQuoteEn: "“Every little detail makes a difference…”",
     heroMenu: "شوف المنيو", heroOrder: "اطلب على واتساب",
     heroMeta: "شارع كفر العدوي، فاقوس &nbsp;•&nbsp; 01007155000",
-    storyEyebrow: "مينوز",
-    storyTitle: "مكان هادي، لحاجة حلوة",
-    storyP1: "مينوز محل حلويات وقهوة مختصة في شارع كفر العدوي بفاقوس. كرواسون بيستاشيو ولوز، كيك وتيراميسو، وقهوة مختصة تتقدم بهدوء — من غير دوشة.",
-    storyP2: "الصفحة بتاعتنا على فيسبوك هي مكاننا الوحيد على الإنترنت لحد دلوقتي، وده موقعنا الأول.",
     menuEyebrow: "المنيو",
-    menuTitle: "من المنيو",
-    menuSub: "أصناف شفناها على صفحة مينوز على فيسبوك — من غير أسعار، لأن الأسعار لسه ما اتنشرتش.",
+    menuTitle: "المنيو",
     priceNote: "السعر عند الطلب",
     priceNoteEn: "",
     galleryEyebrow: "المعرض",
     galleryTitle: "من المكان",
-    gallerySub: "صور توضيحية لأصناف شبه اللي في المحل — الصور الحقيقية للمحل لسه هتتبدل لما توصل.",
     visitEyebrow: "زورونا",
     visitTitle: "تعالى زورنا",
     visitH: "العنوان والتواصل",
     address: "شارع كفر العدوي، فاقوس",
     phone: "01007155000",
     fb: "صفحة مينوز على فيسبوك",
-    hoursBlank: "مواعيد العمل لسه ما اتنشرتش — اتصل بينا للتأكيد قبل ما تيجي.",
     orderH: "اطلب من مينوز",
-    orderP: "الطلب عن طريق واتساب — ابعتلنا اللي نفسك فيه وهنرد عليك بالسعر والتوفر.",
     orderBtn: "اطلب على واتساب",
     footNote: "حلويات وقهوة مختصة — فاقوس",
     askPrice: "السعر عند الطلب في المحل"
@@ -39,31 +30,22 @@ const I18N = {
     navMenu: "Menu", navGallery: "Gallery", navVisit: "Visit Us",
     orderWa: "Order on WhatsApp",
     heroTitle: "Every little detail <em>makes a difference</em>",
-    heroQuote: "Desserts and speciality coffee, made calmly and carefully — in the heart of Faqus.",
     heroQuoteEn: "“Every little detail makes a difference…”",
     heroMenu: "View the menu", heroOrder: "Order on WhatsApp",
     heroMeta: "Kafr El Adawy St, Faqus &nbsp;•&nbsp; 01007155000",
-    storyEyebrow: "Mino's",
-    storyTitle: "A calm place for something sweet",
-    storyP1: "Mino's is a dessert and speciality coffee shop on Kafr El Adawy Street in Faqus. Pistachio and almond croissants, cake and tiramisu, and speciality coffee served calmly — without the noise.",
-    storyP2: "Our Facebook page is our only home online so far — and this is our first website.",
     menuEyebrow: "Menu",
-    menuTitle: "From the menu",
-    menuSub: "Items seen on Mino's Facebook page — without prices, because prices have not been published yet.",
+    menuTitle: "Menu",
     priceNote: "Price on request",
     priceNoteEn: "",
     galleryEyebrow: "Gallery",
     galleryTitle: "From the shop",
-    gallerySub: "Illustrative photos of dishes like the ones at the shop — real photos of the shop will replace them when they arrive.",
     visitEyebrow: "Visit Us",
     visitTitle: "Come visit us",
     visitH: "Address & contact",
     address: "Kafr El Adawy St, Faqus",
     phone: "01007155000",
     fb: "Mino's on Facebook",
-    hoursBlank: "Opening hours have not been published yet — please call to confirm before you come.",
     orderH: "Order from Mino's",
-    orderP: "Order via WhatsApp — send us what you'd like and we'll reply with the price and availability.",
     orderBtn: "Order on WhatsApp",
     footNote: "Desserts & speciality coffee — Faqus",
     askPrice: "Price on request in store"
@@ -82,9 +64,10 @@ function renderMenu(){
   window.MINO_MENU.forEach(group => {
     const g = document.createElement("div");
     g.className = "menu-group reveal";
+    g.id = "g-" + group.id;
     const head = document.createElement("div");
     head.className = "menu-group-head";
-    head.innerHTML = `<h3>${lang === "ar" ? group.titleAr : group.titleEn}</h3><span>${lang === "ar" ? group.noteAr : group.noteEn}</span>`;
+    head.innerHTML = `<h3>${lang === "ar" ? group.titleAr : group.titleEn}</h3>`;
     g.appendChild(head);
     const ul = document.createElement("ul");
     ul.className = "menu-list";
@@ -97,7 +80,7 @@ function renderMenu(){
       const price = (item.price != null)
         ? `<span class="price">${item.price} ج.م</span>`
         : `<span class="price-note">${t("priceNote")}</span>`;
-      li.innerHTML = `${media}<div><h4>${lang === "ar" ? item.nameAr : item.nameEn}</h4><p>${lang === "ar" ? item.descAr : item.descEn}</p></div>${price}`;
+      li.innerHTML = `${media}<div><h4>${lang === "ar" ? item.nameAr : item.nameEn}</h4></div>${price}`;
       ul.appendChild(li);
     });
     g.appendChild(ul);
